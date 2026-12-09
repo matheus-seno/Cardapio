@@ -45,6 +45,58 @@
         /* Animação do modal/carrinho */
         .fade-in { animation: fadeIn 0.3s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Pop-up Natalino */
+        .modal-natal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10000;
+            backdrop-filter: blur(4px);
+        }
+        .modal-natal-content {
+            background: #ffffff;
+            padding: 30px 24px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 2px solid #e74c3c;
+        }
+        .modal-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+        .modal-natal-content h2 { margin: 0 0 10px 0; color: #2c3e50; font-size: 1.4rem; }
+        .modal-natal-content p { color: #666; font-size: 0.95rem; margin-bottom: 20px; }
+        .modal-natal-buttons { display: flex; gap: 10px; justify-content: center; flex-direction: column; }
+        .btn-natal-sim { background: #e74c3c; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        .btn-natal-nao { background: #f1f2f6; color: #555; border: none; padding: 10px; border-radius: 10px; cursor: pointer; }
+
+        /* Botão Flutuante de Controle */
+        .btn-audio-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9999;
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        /* Canvas da Neve no Fundo */
+        #snow-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+        }
     </style>
 </head>
 <body class="bg-bgLight text-gray-800 antialiased font-sans flex flex-col min-h-screen">
@@ -67,7 +119,7 @@
     <!-- Banner Principal -->
     <section class="bg-primary text-white py-16 px-4 text-center">
         <div class="max-w-3xl mx-auto">
-            <h1 class="text-4xl md:text-5xl font-cursive mb-4 font-cursive">Apresentamos</h1>
+            <h1 class="text-4xl md:text-5xl font-cursive mb-4">Apresentamos</h1>
             <p class="text-lg opacity-90 mb-8">Doces artesanais, preparados especialmente para você.</p>
         </div>
     </section>
@@ -77,6 +129,76 @@
         <div class="text-center mb-10">
             <h2 class="text-3xl font-cursive text-gray-800 inline-block border-b-4 border-primary pb-2">Nosso Cardápio</h2>
             <p class="text-gray-500 mt-3">Escolha suas doçuras favoritas</p>
+        </div>
+
+        <!-- CATEGORIA: ESPECIAL FIM DE ANO -->
+        <div class="EspecialFimDeAno">
+            <div class="mt-12 mb-6">
+                <h3 class="text-2xl font-cursive text-primary border-l-4 border-primary pl-3">Especial Fim de Ano</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+                
+                <!-- Produto Natal 1 -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden card-zoom flex flex-col h-full border border-pink-50 relative">
+                    <div class="h-56 w-full overflow-hidden relative cursor-pointer" onclick="openZoom('imagens/panetone_ninho.jpeg')">
+                        <img src="imagens/panetone_ninho.jpeg" alt="Panetone Recheado Ninho & Nutella" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-primary font-bold rounded-full shadow-sm z-10 pointer-events-none">
+                        R$ 65,00
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-cursive text-primary mb-2">Panetone Ninho & Nutella</h3>
+                        <p class="text-gray-500 text-sm mb-4 flex-grow">Massa artesanal fofinha com recheio cremoso de Ninho e Nutella pura, coberto com chocolate ao leite.</p>
+                        <button onclick="addToCart('Panetone Ninho & Nutella', 65.00)" class="w-full bg-pink-50 hover:bg-primary text-primary hover:text-white border border-primary transition-colors py-2 rounded-xl font-semibold mt-auto flex justify-center items-center">
+                            <i class="fas fa-cart-plus mr-2"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto Natal 2 -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden card-zoom flex flex-col h-full border border-pink-50 relative">
+                    <div class="h-56 w-full overflow-hidden relative cursor-pointer" onclick="openZoom('imagens/chocotone_kinder.jpeg')">
+                        <img src="imagens/chocotone_kinder.jpeg" alt="Chocotone Kinder Bueno" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-primary font-bold rounded-full shadow-sm z-10 pointer-events-none">
+                        R$ 72,00
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-cursive text-primary mb-2">Chocotone Kinder Bueno</h3>
+                        <p class="text-gray-500 text-sm mb-4 flex-grow">Recheado com creme Kinder, gotas de chocolate nobre e finalizado com barrinhas de Kinder Bueno.</p>
+                        <button onclick="addToCart('Chocotone Kinder Bueno', 72.00)" class="w-full bg-pink-50 hover:bg-primary text-primary hover:text-white border border-primary transition-colors py-2 rounded-xl font-semibold mt-auto flex justify-center items-center">
+                            <i class="fas fa-cart-plus mr-2"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produto Natal 3 -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden card-zoom flex flex-col h-full border border-pink-50 relative">
+                    <div class="h-56 w-full overflow-hidden relative cursor-pointer" onclick="openZoom('imagens/guirlanda_brownies.jpeg')">
+                        <img src="imagens/guirlanda_brownies.jpeg" alt="Caixa Guirlanda de Brownies" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-primary font-bold rounded-full shadow-sm z-10 pointer-events-none">
+                        R$ 48,00
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-cursive text-primary mb-2">Guirlanda de Brownies</h3>
+                        <p class="text-gray-500 text-sm mb-4 flex-grow">Mini brownies em formato de guirlanda natalina decorados com doces temáticos e morangos frescos.</p>
+                        <button onclick="addToCart('Guirlanda de Brownies', 48.00)" class="w-full bg-pink-50 hover:bg-primary text-primary hover:text-white border border-primary transition-colors py-2 rounded-xl font-semibold mt-auto flex justify-center items-center">
+                            <i class="fas fa-cart-plus mr-2"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
         </div>
 
         <!-- CATEGORIA: BÁSICO -->
@@ -97,7 +219,7 @@
                     R$ 8,00
                 </div>
                 <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="text-2xl font-cursive text-primary  mb-2">Glazed</h3>
+                    <h3 class="text-2xl font-cursive text-primary mb-2">Glazed</h3>
                     <p class="text-gray-500 text-sm mb-4 flex-grow"></p>
                     <button onclick="addToCart('Glazed', 8.00)" class="w-full bg-pink-50 hover:bg-primary text-primary hover:text-white border border-primary transition-colors py-2 rounded-xl font-semibold mt-auto flex justify-center items-center">
                         <i class="fas fa-cart-plus mr-2"></i> Adicionar
@@ -316,8 +438,33 @@
                     </button>
                 </div>
             </div>
+
         </div>
     </main>
+
+    <!-- POP-UP INICIAL & BOTÃO FLUTUANTE DE ÁUDIO -->
+    <div id="modal-natal" class="modal-natal-overlay">
+        <div class="modal-natal-content">
+            <span class="modal-emoji">🎅✨</span>
+            <h2>Entrar no clima de Natal?</h2>
+            <p>Gostaria de escutar nossa música temática enquanto escolhe suas doçuras?</p>
+            <div class="modal-natal-buttons">
+                <button onclick="aceitarMusica()" class="btn-natal-sim">Sim, tocar música! 🎶</button>
+                <button onclick="recusarMusica()" class="btn-natal-nao">Não, obrigado</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="btn-audio-control" onclick="toggleAudio()" title="Alternar Música" class="btn-audio-float">
+        🔊 Música: ON
+    </button>
+
+    <audio id="audio-natalino" loop preload="auto">
+        <source src="assets/musica-natalina.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- CANVAS PARA EFEITO DE NEVE -->
+    <canvas id="snow-canvas"></canvas>
 
     <!-- Contato -->
     <section id="contato" class="bg-white py-12 border-t border-pink-100">
@@ -379,47 +526,39 @@
                 <p class="text-center text-gray-500 mt-10">Seu carrinho está vazio.</p>
             </div>
 
-           <div class="p-6 border-t border-gray-200 bg-gray-50">
-    <!-- Cupom de desconto -->
-    <div class="mb-4">
-        <label for="couponInput" class="block text-sm font-semibold text-gray-600 mb-1">
-            <i class="fas fa-ticket-alt text-primary mr-1"></i> Cupom de desconto
-        </label>
-        <div class="flex gap-2">
-            <input id="couponInput" type="text" placeholder="Digite seu cupom" autocomplete="off"
-    class="flex-grow border border-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-primary"
-    onkeydown="if(event.key==='Enter') applyCoupon()">
-            <button onclick="applyCoupon()" class="bg-primary hover:bg-primaryHover text-white px-4 rounded-xl font-semibold transition">
-                Aplicar
-            </button>
-        </div>
-        <p id="couponMessage" class="text-sm mt-2 hidden"></p>
-    </div>
-
-    <!-- Resumo -->
-    <div class="space-y-1 mb-4">
-        <div class="flex justify-between text-gray-600">
-            <span>Subtotal:</span>
-            <span id="cartSubtotal">R$ 0,00</span>
-        </div>
-        <div id="discountRow" class="flex justify-between text-green-600 hidden">
-            <span id="discountLabel">Desconto:</span>
-            <span id="cartDiscount">- R$ 0,00</span>
-        </div>
-        <div class="flex justify-between items-center text-xl font-bold">
-            <span>Total:</span>
-            <span id="cartTotal" class="text-primary">R$ 0,00</span>
-        </div>
-    </div>
-
-    <button onclick="sendToWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20b858] text-white py-3 rounded-xl font-bold transition shadow-md flex items-center justify-center text-lg">
-        <i class="fab fa-whatsapp text-2xl mr-2"></i> Finalizar no WhatsApp
-    </button>
-</div>
-                <div class="flex justify-between items-center mb-4 text-xl font-bold">
-                    <span>Total:</span>
-                    <span id="cartTotal" class="text-primary">R$ 0,00</span>
+            <div class="p-6 border-t border-gray-200 bg-gray-50">
+                <!-- Cupom de desconto -->
+                <div class="mb-4">
+                    <label for="couponInput" class="block text-sm font-semibold text-gray-600 mb-1">
+                        <i class="fas fa-ticket-alt text-primary mr-1"></i> Cupom de desconto
+                    </label>
+                    <div class="flex gap-2">
+                        <input id="couponInput" type="text" placeholder="Digite seu cupom" autocomplete="off"
+                            class="flex-grow border border-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-primary"
+                            onkeydown="if(event.key==='Enter') applyCoupon()">
+                        <button onclick="applyCoupon()" class="bg-primary hover:bg-primaryHover text-white px-4 rounded-xl font-semibold transition">
+                            Aplicar
+                        </button>
+                    </div>
+                    <p id="couponMessage" class="text-sm mt-2 hidden"></p>
                 </div>
+
+                <!-- Resumo -->
+                <div class="space-y-1 mb-4">
+                    <div class="flex justify-between text-gray-600">
+                        <span>Subtotal:</span>
+                        <span id="cartSubtotal">R$ 0,00</span>
+                    </div>
+                    <div id="discountRow" class="flex justify-between text-green-600 hidden">
+                        <span id="discountLabel">Desconto:</span>
+                        <span id="cartDiscount">- R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xl font-bold">
+                        <span>Total:</span>
+                        <span id="cartTotal" class="text-primary">R$ 0,00</span>
+                    </div>
+                </div>
+
                 <button onclick="sendToWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20b858] text-white py-3 rounded-xl font-bold transition shadow-md flex items-center justify-center text-lg">
                     <i class="fab fa-whatsapp text-2xl mr-2"></i> Finalizar no WhatsApp
                 </button>
@@ -429,13 +568,13 @@
 
     <!-- JAVASCRIPT -->
     <script>
-// Limpa o campo de cupom ao carregar (ou voltar para) a página
-function resetCouponField() {
-    const input = document.getElementById('couponInput');
-    if (input) input.value = '';
-}
-window.addEventListener('load', resetCouponField);
-window.addEventListener('pageshow', resetCouponField); // cobre o botão "voltar" do navegador
+        // Limpa o campo de cupom ao carregar (ou voltar para) a página
+        function resetCouponField() {
+            const input = document.getElementById('couponInput');
+            if (input) input.value = '';
+        }
+        window.addEventListener('load', resetCouponField);
+        window.addEventListener('pageshow', resetCouponField);
 
         // Lógica do Modal de Imagem (Zoom)
         function openZoom(imageSrc) {
@@ -452,97 +591,85 @@ window.addEventListener('pageshow', resetCouponField); // cobre o botão "voltar
 
         // Lógica do Carrinho de Compras
         let cart = [];
-        // Cupons disponíveis: 'percent' = porcentagem, 'fixed' = valor em reais
-// Cupons disponíveis
-//  type:     'percent' = porcentagem, 'fixed' = valor em reais
-//  value:    valor do desconto
-//  expires:  (opcional) última data válida, no formato 'AAAA-MM-DD' (vale até 23:59 desse dia)
-//  minOrder: (opcional) valor mínimo do subtotal, em reais
-const coupons = {
-    // Cupons sem restrição
-    //'DOCE10':     { type: 'percent', value: 10 },
-    //'BEMVINDO5':  { type: 'fixed',   value: 5 },
+        const coupons = {
+            'NATAL10':    { type: 'percent', value: 10, expires: '2026-12-25', minOrder: 50 },
+            'PRESENTE':   { type: 'fixed',   value: 20, minOrder: 70 },
+            'VERAO10':    { type: 'percent', value: 10, expires: '2027-02-28' }
+        };
+        let appliedCoupon = null;
 
-    // Cupons com validade e/ou pedido mínimo
-    'NATAL10':    { type: 'percent', value: 10, expires: '2026-12-25', minOrder: 50 },
-    'PRESENTE': { type: 'fixed',   value: 20, minOrder: 70 },
-    'VERAO10':    { type: 'percent', value: 10, expires: '2027-02-28' }
-};
-let appliedCoupon = null;
+        function formatDate(isoDate) {
+            return isoDate.split('-').reverse().join('/');
+        }
 
-function formatDate(isoDate) {
-    return isoDate.split('-').reverse().join('/');
-}
+        function getSubtotal() {
+            return cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+        }
 
-function getSubtotal() {
-    return cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
-}
+        function checkCoupon(code, subtotal) {
+            const c = coupons[code];
+            if (!c) return { ok: false, reason: 'Cupom inválido.' };
 
-// Verifica se o cupom pode ser usado agora, com o subtotal atual
-function checkCoupon(code, subtotal) {
-    const c = coupons[code];
-    if (!c) return { ok: false, reason: 'Cupom inválido.' };
+            if (c.expires && new Date() > new Date(c.expires + 'T23:59:59')) {
+                return { ok: false, reason: `Cupom expirado em ${formatDate(c.expires)}.` };
+            }
+            if (c.minOrder && subtotal < c.minOrder) {
+                return { ok: false, reason: `Pedido mínimo de ${formatCurrency(c.minOrder)} para este cupom.` };
+            }
+            return { ok: true };
+        }
 
-    if (c.expires && new Date() > new Date(c.expires + 'T23:59:59')) {
-        return { ok: false, reason: `Cupom expirado em ${formatDate(c.expires)}.` };
-    }
-    if (c.minOrder && subtotal < c.minOrder) {
-        return { ok: false, reason: `Pedido mínimo de ${formatCurrency(c.minOrder)} para este cupom.` };
-    }
-    return { ok: true };
-}
+        function calcTotals() {
+            const subtotal = getSubtotal();
+            let discount = 0;
+            if (appliedCoupon && checkCoupon(appliedCoupon, subtotal).ok) {
+                const c = coupons[appliedCoupon];
+                discount = c.type === 'percent'
+                    ? subtotal * c.value / 100
+                    : Math.min(c.value, subtotal);
+            }
+            return { subtotal, discount, total: subtotal - discount };
+        }
 
-function calcTotals() {
-    const subtotal = getSubtotal();
-    let discount = 0;
-    if (appliedCoupon && checkCoupon(appliedCoupon, subtotal).ok) {
-        const c = coupons[appliedCoupon];
-        discount = c.type === 'percent'
-            ? subtotal * c.value / 100
-            : Math.min(c.value, subtotal);
-    }
-    return { subtotal, discount, total: subtotal - discount };
-}
+        function showCouponMessage(text, ok) {
+            const msg = document.getElementById('couponMessage');
+            msg.innerHTML = text;
+            msg.className = 'text-sm mt-2 ' + (ok ? 'text-green-600' : 'text-red-500');
+        }
 
-function showCouponMessage(text, ok) {
-    const msg = document.getElementById('couponMessage');
-    msg.innerHTML = text;
-    msg.className = 'text-sm mt-2 ' + (ok ? 'text-green-600' : 'text-red-500');
-}
+        function applyCoupon() {
+            const input = document.getElementById('couponInput');
+            const code = input.value.trim().toUpperCase();
 
-function applyCoupon() {
-    const input = document.getElementById('couponInput');
-    const code = input.value.trim().toUpperCase();
+            if (!code) {
+                showCouponMessage('Digite um cupom.', false);
+                return;
+            }
+            if (!coupons[code]) {
+                showCouponMessage('Cupom inválido.', false);
+                return;
+            }
+            if (cart.length === 0) {
+                showCouponMessage('Adicione produtos antes de aplicar o cupom.', false);
+                return;
+            }
 
-    if (!code) {
-        showCouponMessage('Digite um cupom.', false);
-        return;
-    }
-    if (!coupons[code]) {
-        showCouponMessage('Cupom inválido.', false);
-        return;
-    }
-    if (cart.length === 0) {
-        showCouponMessage('Adicione produtos antes de aplicar o cupom.', false);
-        return;
-    }
+            const check = checkCoupon(code, getSubtotal());
+            if (!check.ok) {
+                showCouponMessage(check.reason, false);
+                return;
+            }
 
-    const check = checkCoupon(code, getSubtotal());
-    if (!check.ok) {
-        showCouponMessage(check.reason, false);
-        return;
-    }
+            appliedCoupon = code;
+            input.value = '';
+            updateCartUI();
+        }
 
-    appliedCoupon = code;
-    input.value = '';
-    updateCartUI();
-}
-
-function removeCoupon() {
-    appliedCoupon = null;
-    document.getElementById('couponMessage').className = 'hidden';
-    updateCartUI();
-}
+        function removeCoupon() {
+            appliedCoupon = null;
+            document.getElementById('couponMessage').className = 'hidden';
+            updateCartUI();
+        }
 
         function addToCart(name, price) {
             const existingItem = cart.find(item => item.name === name);
@@ -553,7 +680,6 @@ function removeCoupon() {
             }
             updateCartUI();
             
-            // Pequeno feedback visual ao adicionar
             const cartBtn = document.querySelector('.fixed.bottom-6');
             cartBtn.classList.add('scale-125');
             setTimeout(() => cartBtn.classList.remove('scale-125'), 200);
@@ -575,77 +701,74 @@ function removeCoupon() {
         }
 
         function updateCartUI() {
-    const cartItemsContainer = document.getElementById('cartItems');
-    const badges = [document.getElementById('cart-count-header'), document.getElementById('cart-count-floating')];
+            const cartItemsContainer = document.getElementById('cartItems');
+            const badges = [document.getElementById('cart-count-header'), document.getElementById('cart-count-floating')];
 
-    let totalItems = 0;
-    cartItemsContainer.innerHTML = '';
+            let totalItems = 0;
+            cartItemsContainer.innerHTML = '';
 
-    if (cart.length === 0) {
-        cartItemsContainer.innerHTML = '<p class="text-center text-gray-500 mt-10">Seu carrinho está vazio.</p>';
-    } else {
-        cart.forEach(item => {
-            totalItems += item.quantity;
-            cartItemsContainer.innerHTML += `
-                <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-pink-50 shadow-sm">
-                    <div class="flex-grow">
-                        <h4 class="font-bold text-gray-800">${item.name}</h4>
-                        <span class="text-primary text-sm">${formatCurrency(item.price)}</span>
-                    </div>
-                    <div class="flex items-center space-x-3 bg-gray-100 rounded-lg p-1">
-                        <button onclick="changeQuantity('${item.name}', -1)" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-primary transition font-bold">-</button>
-                        <span class="font-bold w-4 text-center">${item.quantity}</span>
-                        <button onclick="changeQuantity('${item.name}', 1)" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-primary transition font-bold">+</button>
-                    </div>
-                </div>
-            `;
-        });
-    }
-
-    // Revalida o cupom aplicado (carrinho vazio, mínimo não atingido ou expirado)
-    if (appliedCoupon) {
-        if (cart.length === 0) {
-            appliedCoupon = null;
-            document.getElementById('couponMessage').className = 'hidden';
-        } else {
-            const check = checkCoupon(appliedCoupon, getSubtotal());
-            if (!check.ok) {
-                const code = appliedCoupon;
-                appliedCoupon = null;
-                showCouponMessage(`Cupom ${code} removido. ${check.reason}`, false);
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-center text-gray-500 mt-10">Seu carrinho está vazio.</p>';
+            } else {
+                cart.forEach(item => {
+                    totalItems += item.quantity;
+                    cartItemsContainer.innerHTML += `
+                        <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-pink-50 shadow-sm">
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-gray-800">${item.name}</h4>
+                                <span class="text-primary text-sm">${formatCurrency(item.price)}</span>
+                            </div>
+                            <div class="flex items-center space-x-3 bg-gray-100 rounded-lg p-1">
+                                <button onclick="changeQuantity('${item.name}', -1)" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-primary transition font-bold">-</button>
+                                <span class="font-bold w-4 text-center">${item.quantity}</span>
+                                <button onclick="changeQuantity('${item.name}', 1)" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-primary transition font-bold">+</button>
+                            </div>
+                        </div>
+                    `;
+                });
             }
+
+            if (appliedCoupon) {
+                if (cart.length === 0) {
+                    appliedCoupon = null;
+                    document.getElementById('couponMessage').className = 'hidden';
+                } else {
+                    const check = checkCoupon(appliedCoupon, getSubtotal());
+                    if (!check.ok) {
+                        const code = appliedCoupon;
+                        appliedCoupon = null;
+                        showCouponMessage(`Cupom ${code} removido. ${check.reason}`, false);
+                    }
+                }
+            }
+
+            const { subtotal, discount, total } = calcTotals();
+            document.getElementById('cartSubtotal').innerText = formatCurrency(subtotal);
+            document.getElementById('cartTotal').innerText = formatCurrency(total);
+
+            const discountRow = document.getElementById('discountRow');
+            if (appliedCoupon && discount > 0) {
+                document.getElementById('discountLabel').innerText = `Desconto (${appliedCoupon}):`;
+                document.getElementById('cartDiscount').innerText = `- ${formatCurrency(discount)}`;
+                discountRow.classList.remove('hidden');
+                showCouponMessage(
+                    `Cupom <strong>${appliedCoupon}</strong> aplicado! ` +
+                    `<button onclick="removeCoupon()" class="underline text-gray-500 hover:text-red-500 ml-1">Remover</button>`,
+                    true
+                );
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            badges.forEach(badge => {
+                if (totalItems > 0) {
+                    badge.innerText = totalItems;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            });
         }
-    }
-
-    // Totais com desconto
-    const { subtotal, discount, total } = calcTotals();
-    document.getElementById('cartSubtotal').innerText = formatCurrency(subtotal);
-    document.getElementById('cartTotal').innerText = formatCurrency(total);
-
-    const discountRow = document.getElementById('discountRow');
-    if (appliedCoupon && discount > 0) {
-        document.getElementById('discountLabel').innerText = `Desconto (${appliedCoupon}):`;
-        document.getElementById('cartDiscount').innerText = `- ${formatCurrency(discount)}`;
-        discountRow.classList.remove('hidden');
-        showCouponMessage(
-            `Cupom <strong>${appliedCoupon}</strong> aplicado! ` +
-            `<button onclick="removeCoupon()" class="underline text-gray-500 hover:text-red-500 ml-1">Remover</button>`,
-            true
-        );
-    } else {
-        discountRow.classList.add('hidden');
-    }
-
-    badges.forEach(badge => {
-        if (totalItems > 0) {
-            badge.innerText = totalItems;
-            badge.classList.remove('hidden');
-        } else {
-            badge.classList.add('hidden');
-        }
-    });
-}
-        
 
         function toggleCart() {
             const modal = document.getElementById('cartModal');
@@ -661,38 +784,117 @@ function removeCoupon() {
         }
 
         function closeCart(event) {
-            // Fecha se clicar fora da sidebar
             if (event.target.id === 'cartModal') {
                 toggleCart();
             }
         }
 
-       function sendToWhatsApp() {
-    if (cart.length === 0) {
-        alert('Adicione produtos ao carrinho antes de finalizar!');
-        return;
-    }
+        function sendToWhatsApp() {
+            if (cart.length === 0) {
+                alert('Adicione produtos ao carrinho antes de finalizar!');
+                return;
+            }
 
-    let text = "Olá Reino Doce! Gostaria de fazer o seguinte pedido:\n\n";
+            let text = "Olá Reino Doce! Gostaria de fazer o seguinte pedido:\n\n";
 
-    cart.forEach(item => {
-        text += `• ${item.quantity}x ${item.name} - ${formatCurrency(item.price * item.quantity)}\n`;
-    });
+            cart.forEach(item => {
+                text += `• ${item.quantity}x ${item.name} - ${formatCurrency(item.price * item.quantity)}\n`;
+            });
 
-    const { subtotal, discount, total } = calcTotals();
+            const { subtotal, discount, total } = calcTotals();
 
-    if (appliedCoupon && discount > 0) {
-        text += `\nSubtotal: ${formatCurrency(subtotal)}`;
-        text += `\nCupom ${appliedCoupon}: - ${formatCurrency(discount)}`;
-    }
+            if (appliedCoupon && discount > 0) {
+                text += `\nSubtotal: ${formatCurrency(subtotal)}`;
+                text += `\nCupom ${appliedCoupon}: - ${formatCurrency(discount)}`;
+            }
 
-    text += `\n\n*Total a pagar: ${formatCurrency(total)}*\n\nComo funciona a entrega/retirada?`;
+            text += `\n\n*Total a pagar: ${formatCurrency(total)}*\n\nComo funciona a entrega/retirada?`;
 
-    const numeroTelefone = "5547992645550";
-    const linkWhatsApp = `https://wa.me/${numeroTelefone}?text=${encodeURIComponent(text)}`;
+            const numeroTelefone = "5547992645550";
+            const linkWhatsApp = `https://wa.me/${numeroTelefone}?text=${encodeURIComponent(text)}`;
 
-    window.open(linkWhatsApp, '_blank');
-}
+            window.open(linkWhatsApp, '_blank');
+        }
+
+        /* Controle de Áudio Natalino */
+        const audio = document.getElementById('audio-natalino');
+        const modal = document.getElementById('modal-natal');
+        const btnAudio = document.getElementById('btn-audio-control');
+        let isPlaying = false;
+
+        audio.volume = 0.3;
+
+        function aceitarMusica() {
+            modal.style.display = 'none';
+            audio.play().then(() => {
+                isPlaying = true;
+                btnAudio.style.display = 'block';
+                btnAudio.textContent = '🔊 Música: ON';
+                btnAudio.style.background = '#27ae60';
+            }).catch(err => console.log('Erro de reprodução:', err));
+        }
+
+        function recusarMusica() {
+            modal.style.display = 'none';
+            btnAudio.style.display = 'block';
+            btnAudio.textContent = '🔇 Música: OFF';
+            btnAudio.style.background = '#7f8c8d';
+        }
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                btnAudio.textContent = '🔇 Música: OFF';
+                btnAudio.style.background = '#7f8c8d';
+            } else {
+                audio.play();
+                isPlaying = true;
+                btnAudio.textContent = '🔊 Música: ON';
+                btnAudio.style.background = '#27ae60';
+            }
+        }
+
+        /* Efeito de Neve Caindo */
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const flakes = Array.from({ length: 45 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 3 + 1,
+            speed: Math.random() * 1 + 0.5,
+            wind: Math.random() * 0.5 - 0.25
+        }));
+
+        function renderSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.beginPath();
+            
+            flakes.forEach(flake => {
+                ctx.moveTo(flake.x, flake.y);
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                flake.y += flake.speed;
+                flake.x += flake.wind;
+                if (flake.y > canvas.height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * canvas.width;
+                }
+            });
+            
+            ctx.fill();
+            requestAnimationFrame(renderSnow);
+        }
+        renderSnow();
     </script>
+    
 </body>
 </html>
